@@ -25,7 +25,7 @@ v2.0 曾开放下载。后来发现固件被流转到部分手柄商家，用于
 | 版本 | 主要功能 | 状态 |
 |---|---|---|
 | v1 终版 | Xbox 有线手柄；Windows 7/8/10/11；1000 Hz；双马达；蓝牙；无耳机音频 | 已发布，提供下载 |
-| v2.0 | Xbox 有线 + 3.5 mm 耳机音频；Windows 10/11 免驱；蓝牙（仅 Windows） | 曾公开，因固件外流暂时下架 |
+| v2.0 | Xbox 有线 + 3.5 mm 耳机音频；Windows 10/11 免驱；蓝牙（仅 Windows）；1000 Hz 有噪声，蓝牙下可能重启 | 曾公开，因固件外流暂时下架 |
 | v2.1 | 独立构建起点；设备名适配，iOS / Android 首次识别 | 从未公开 |
 | v2.2 | 轮询更稳，行为一致 | 从未公开 |
 | **v2.3 正式版** | 有线 + 蓝牙 + 音频 + 双马达 + 1000 Hz + iOS / Android 完美兼容 | **正式版，从未公开** |
@@ -52,8 +52,8 @@ v1 不是上游代码的简单复制，主要区别：
 | 定位 | 首个完整版：Xbox 有线 + 3.5 mm 音频 + 蓝牙（仅 Windows） | 完整版的稳定与移动端完善版 |
 | 有线 | XInput + 耳机音频 | 同 v2.0 |
 | 蓝牙 | 仅 Windows 验证可用；iOS / Android 无法识别使用 | Windows / iOS / Android 完美兼容使用 |
-| 1000 Hz | 支持 | 更稳定 |
-| 运行稳定 | 常规 | 长期稳定优化 |
+| 1000 Hz | 有噪声 | 彻底修复，稳定 1000 Hz |
+| 运行稳定 | 蓝牙下存在重启问题 | 彻底修复，长期稳定 |
 | iOS / Android | 无法识别使用 | 完美兼容使用 |
 | 公开状态 | 曾公开，现暂时下架 | 从未公开 |
 
@@ -133,7 +133,7 @@ v2.0 was previously available for download. It was later found that the firmware
 | Version | Highlights | Status |
 |---|---|---|
 | v1 final | Wired Xbox controller; Windows 7/8/10/11; 1000 Hz; dual rumble; Bluetooth; no headset audio | Released, available for download |
-| v2.0 | Wired Xbox + 3.5 mm headset audio; driver-free on Windows 10/11; Bluetooth (Windows only) | Previously public, temporarily taken down due to firmware leak |
+| v2.0 | Wired Xbox + 3.5 mm headset audio; driver-free on Windows 10/11; Bluetooth (Windows only); noisy 1000 Hz, may reboot over Bluetooth | Previously public, temporarily taken down due to firmware leak |
 | v2.1 | Start of independent builds; device-name adaptation, first iOS/Android recognition | Never public |
 | v2.2 | More stable polling, consistent behavior | Never public |
 | **v2.3 official** | Wired + Bluetooth + audio + dual rumble + 1000 Hz + perfect iOS/Android compatibility | **Official release, never public** |
@@ -160,8 +160,8 @@ v1 is not a simple copy of the upstream code. Main differences:
 | Positioning | First complete release: wired Xbox + 3.5 mm audio + Bluetooth (Windows only) | Stability and mobile-completion release |
 | Wired | XInput + headset audio | Same as v2.0 |
 | Bluetooth | Windows only; iOS/Android cannot recognize or use it | Perfect compatibility across Windows / iOS / Android |
-| 1000 Hz | Supported | More stable |
-| Runtime stability | Standard | Long-session stability optimization |
+| 1000 Hz | Noisy | Fully fixed, stable 1000 Hz |
+| Runtime stability | Reboot issue over Bluetooth | Fully fixed, stable over long sessions |
 | iOS / Android | Not recognized or usable | Perfect compatibility |
 | Public status | Previously public, currently taken down | Never public |
 
