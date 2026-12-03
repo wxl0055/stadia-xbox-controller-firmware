@@ -1,20 +1,26 @@
-# Stadia Xbox 手柄固件
+# Stadia Xbox 手柄固件 / Stadia Xbox Controller Firmware
+
+[中文](#zh) | [English](#en)
+
+<a id="zh"></a>
+
+## 中文
+
+### 下载（v1）
 
 本仓库目前只提供 **v1** 固件下载。
-
-## 下载（v1）
 
 | 文件 | SHA-256 |
 |---|---|
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
 
-## 下架说明
+### 下架说明
 
 v2.0 曾开放下载。后来发现固件被流转到部分手柄商家，用于非授权商业用途；为避免继续扩散，**v2.0 暂时下架**。
 
 **v2.1、v2.2、v2.3 在此之前从未公开**；v2.3 是正式版，目前同样不提供下载。
 
-## 版本一览
+### 版本一览
 
 | 版本 | 主要功能 | 状态 |
 |---|---|---|
@@ -24,7 +30,7 @@ v2.0 曾开放下载。后来发现固件被流转到部分手柄商家，用于
 | v2.2 | 轮询更稳，行为一致 | 从未公开 |
 | **v2.3 正式版** | 有线 + 蓝牙 + 音频 + 双马达 + 1000 Hz + iOS / Android | **正式版，从未公开** |
 
-## 致谢
+### 致谢
 
 v1 的思路源自上游项目 [TommyLiu06/Stadia-Xbox-Firmware](https://github.com/TommyLiu06/Stadia-Xbox-Firmware)。感谢上游在“把 Stadia 手柄改成 Xbox 手柄”方向上的探索和启发。
 
@@ -39,7 +45,7 @@ v1 不是上游代码的简单复制，主要区别：
 | 音频 | 无 | 无（v2 才加入） |
 | 后续 | 上游方案 | v2.1 起独立构建，v2.3 为正式版 |
 
-## v2.0 与 v2.3 的区别
+### v2.0 与 v2.3 的区别
 
 | 项目 | v2.0 | v2.3 |
 |---|---|---|
@@ -51,13 +57,13 @@ v1 不是上游代码的简单复制，主要区别：
 | iOS / Android | 基础 | 设备名适配，原生识别 |
 | 公开状态 | 曾公开，现暂时下架 | 从未公开 |
 
-## v2.3 正式版
+### v2.3 正式版
 
 **一句话：把 Stadia 手柄变成一只真正的 Xbox 手柄，而且是有线、无线、音频、震动全都给足的那种。**
 
 这不是“改个名字骗驱动”的小把戏，也不是只能有线或只能蓝牙的半套方案。v2.3 是完整形态：插上线就是 Xbox 手柄，拔掉线还是 Xbox 手柄，耳机、震动、iPhone、Android 一个都不少。
 
-### 你得到什么
+#### 你得到什么
 
 | 能力 | 说明 |
 |---|---|
@@ -71,7 +77,7 @@ v1 不是上游代码的简单复制，主要区别：
 | 长期稳定 | 长时间游戏依然稳，不是“能亮就算成功” |
 | 刷机 | Windows 下即可完成，不用 Linux、不用命令行 |
 
-### 和常见方案的区别
+#### 和常见方案的区别
 
 | 常见方案 | v2.3 |
 |---|---|
@@ -83,7 +89,7 @@ v1 不是上游代码的简单复制，主要区别：
 | 刷机要 Linux / 命令行 | Windows 下即可完成 |
 | 刷完还要折腾 | 插上就用 |
 
-### 为什么说它是“完整版”
+#### 为什么说它是“完整版”
 
 - **不是半成品**：有线、无线、音频、震动、iOS、Android 一次给齐。
 - **不是实验品**：v2.3 是正式版，功能已经定型。
@@ -91,7 +97,7 @@ v1 不是上游代码的简单复制，主要区别：
 - **不是只服务一种设备**：Windows、iPhone、iPad、Android 全都能打。
 - **Windows 刷机**：不用 Linux、不用命令行，Windows 下就能刷。
 
-### 两个常见误解
+#### 两个常见误解
 
 - **移动端不震**：iOS / Android 对第三方蓝牙手柄的震动策略不同，系统不派发时手柄不会震。这是宿主系统的限制，不是手柄输出错误。
 - **插线 + 蓝牙同时连，看到两个手柄**：系统把两条链路各认成一个设备，这是双模设备的正常枚举行为；想只看到一个，拔掉其中一条即可。
@@ -101,3 +107,111 @@ v1 不是上游代码的简单复制，主要区别：
 刷机有风险：请先确认设备型号、备份原固件，并自行承担后果。仅限个人使用。
 
 许可证见 [LICENSE](LICENSE)。
+
+---
+
+<a id="en"></a>
+
+## English
+
+### Download (v1)
+
+This repository currently provides **only the v1** firmware download.
+
+| File | SHA-256 |
+|---|---|
+| `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
+
+### Takedown notice
+
+v2.0 was previously available for download. It was later found that the firmware had been circulated to some controller vendors and used for unauthorized commercial purposes. To prevent further spread, **v2.0 has been temporarily taken down**.
+
+**v2.1, v2.2 and v2.3 were never publicly released.** v2.3 is the official release, but it is also not available for download at this time.
+
+### Version overview
+
+| Version | Highlights | Status |
+|---|---|---|
+| v1 final | Wired Xbox controller; Windows 7/8/10/11; 1000 Hz; dual rumble; Bluetooth; no headset audio | Released, available for download |
+| v2.0 | Wired Xbox + 3.5 mm headset audio; driver-free on Windows 10/11; Bluetooth | Previously public, temporarily taken down due to firmware leak |
+| v2.1 | Start of independent builds; device-name adaptation, first iOS/Android recognition | Never public |
+| v2.2 | More stable polling, consistent behavior | Never public |
+| **v2.3 official** | Wired + Bluetooth + audio + dual rumble + 1000 Hz + iOS/Android | **Official release, never public** |
+
+### Acknowledgements
+
+The idea behind v1 originated from the upstream project [TommyLiu06/Stadia-Xbox-Firmware](https://github.com/TommyLiu06/Stadia-Xbox-Firmware). Thanks to the upstream project for exploring and inspiring the idea of turning a Stadia controller into an Xbox controller.
+
+v1 is not a simple copy of the upstream code. Main differences:
+
+| Item | Upstream | v1 |
+|---|---|---|
+| Positioning | Starting point: wired Xbox + Bluetooth | Continues the direction and fixes key experience issues |
+| 1000 Hz | Manual mode switch required | Fixed 1000 Hz, no switching |
+| Guide button | Mode-switch combo passes through Guide and may trigger a system overlay | Mode-switch module removed to avoid leakage |
+| Flashing | Linux only | Can be done on Windows |
+| Audio | None | None (added in v2) |
+| Evolution | Upstream approach | Independent builds since v2.1; v2.3 is the official release |
+
+### v2.0 vs v2.3
+
+| Item | v2.0 | v2.3 |
+|---|---|---|
+| Positioning | First complete release: wired Xbox + 3.5 mm audio + Bluetooth | Stability and mobile-completion release |
+| Wired | XInput + headset audio | Same as v2.0 |
+| Bluetooth | Supported | Supported, more complete iOS/Android recognition |
+| 1000 Hz | Supported | More stable |
+| Runtime stability | Standard | Long-session stability optimization |
+| iOS / Android | Basic | Device-name adaptation, native recognition |
+| Public status | Previously public, currently taken down | Never public |
+
+### v2.3 official release
+
+**In one sentence: turn the Stadia controller into a real Xbox controller — wired, wireless, audio and rumble all included.**
+
+This is not a trick that only renames the device to fool a driver, nor a half-solution that works only over USB or only over Bluetooth. v2.3 is the complete form: plug in and it is an Xbox controller; unplug and it is still an Xbox controller. Headset, rumble, iPhone and Android are all covered.
+
+#### What you get
+
+| Capability | Details |
+|---|---|
+| Wired | Windows 10/11 recognizes it as an Xbox controller; native XInput support; driver-free |
+| Audio | 3.5 mm headset/headphone works over the same USB cable; no external sound card |
+| Bluetooth | Works with Windows, iPhone, iPad and Android; buttons/sticks/triggers/rumble remain available |
+| 1000 Hz | 1 ms-level polling; responsive in action, racing and fighting games |
+| Dual rumble | Independent left/right rumble over both USB and Bluetooth |
+| iPhone / iPad | Native system game-controller takeover, not a web mapping |
+| Multiple controllers | Device name includes a hardware suffix; no name collisions |
+| Long-session stability | Stays stable during long sessions; not just "it powers on" |
+| Flashing | Can be done on Windows; no Linux or command line required |
+
+#### How it differs from common solutions
+
+| Common solution | v2.3 |
+|---|---|
+| Only renames the device to pretend to be Xbox | Complete Xbox input, audio and rumble |
+| Wired only, or Bluetooth only | Both wired and Bluetooth are complete |
+| Audio requires an external sound card/adapter | Audio over the same USB cable |
+| Requires drivers or mapping software | Driver-free on Windows 10/11 |
+| Only one controller | Multiple controllers without name collisions |
+| Flashing requires Linux / command line | Can be done on Windows |
+| Still fiddling after flashing | Plug and play |
+
+#### Why it is the "complete edition"
+
+- **Not half-finished**: wired, wireless, audio, rumble, iOS and Android all at once.
+- **Not an experiment**: v2.3 is the official release; features are finalized.
+- **Not just "it works"**: 1000 Hz, dual rumble, native game-controller support — everything that matters.
+- **Not for one device only**: Windows, iPhone, iPad and Android are all covered.
+- **Windows flashing**: no Linux, no command line; flash on Windows.
+
+#### Two common misunderstandings
+
+- **No rumble on mobile**: iOS/Android have different policies for third-party Bluetooth controller rumble. If the system does not dispatch it, the controller will not rumble. This is a host-system limitation, not a firmware output error.
+- **Two controllers when USB and Bluetooth are connected at the same time**: the system enumerates each link as a separate device. This is normal dual-mode enumeration; unplug one link to see only one.
+
+This repository provides only the v1 firmware; the Windows flashing tool is not included.
+
+Flashing carries risk: confirm the device model, back up the original firmware, and proceed at your own risk. For personal use only.
+
+See [LICENSE](LICENSE).
