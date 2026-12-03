@@ -10,6 +10,8 @@
 
 本仓库目前只提供 **v1** 固件下载。
 
+刷机工具（Windows GUI 原型，不带固件）：<https://github.com/wxl0055/stadia-xbox-flasher>
+
 | 文件 | SHA-256 |
 |---|---|
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
@@ -117,6 +119,8 @@ v1 不是上游代码的简单复制，主要区别：
 ### Download (v1)
 
 This repository currently provides **only the v1** firmware download.
+
+Flasher tool (Windows GUI prototype, no firmware bundled): <https://github.com/wxl0055/stadia-xbox-flasher>
 
 | File | SHA-256 |
 |---|---|
