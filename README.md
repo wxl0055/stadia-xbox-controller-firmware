@@ -104,7 +104,7 @@ v1 不是上游代码的简单复制，主要区别：
 
 本仓库只提供 v1 固件；Windows 刷机工具不在本仓库内。
 
-刷机有风险：请先确认设备型号、备份原固件，并自行承担后果。仅限个人使用。
+刷机有风险：请先确认设备型号、备份原固件，并自行承担后果。仅限个人研究学习，严禁商用、转售或用于商业改装。
 
 许可证见 [LICENSE](LICENSE)。
 
@@ -212,6 +212,6 @@ This is not a trick that only renames the device to fool a driver, nor a half-so
 
 This repository provides only the v1 firmware; the Windows flashing tool is not included.
 
-Flashing carries risk: confirm the device model, back up the original firmware, and proceed at your own risk. For personal use only.
+Flashing carries risk: confirm the device model, back up the original firmware, and proceed at your own risk. For personal research and study only; commercial use, resale, or commercial modification is strictly prohibited.
 
 See [LICENSE](LICENSE).
