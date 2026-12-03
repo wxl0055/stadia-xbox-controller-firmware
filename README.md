@@ -16,6 +16,17 @@
 |---|---|
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
 
+### 刷机前：先熔断签名校验
+
+未熔断的手柄（SDP 产品名 `SP Blank RT Family`）会拒绝未签名固件，刷机会失败。需要先用熔断工具把
+`FIELD_RETURN` eFuse 永久置位、进入 field return 状态，才能刷入本仓库的固件。
+
+- 工具与说明：<https://github.com/wxl0055/stadia-fuse-tool>（Windows 单文件 GUI，内置驱动安装，无需 Python）
+- 已熔断的手柄（产品名 `FR Blank RT Family`）可跳过这一步。
+- 熔断不可逆，但原厂签名固件仍可正常启动；刷机流程本身仍建议先备份。
+
+顺序：**先熔断 → 再刷机**。
+
 ### 下架说明
 
 v2.0 曾开放下载。后来发现固件被流转到部分手柄商家，用于非授权商业用途；为避免继续扩散，**v2.0 暂时下架**。
@@ -125,6 +136,20 @@ Flasher tool (Windows GUI prototype, no firmware bundled): <https://github.com/w
 | File | SHA-256 |
 |---|---|
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
+
+### Before flashing: burn the signature fuse first
+
+A controller that has not been fused (SDP product name `SP Blank RT Family`) rejects unsigned firmware, so
+flashing fails. Burn the `FIELD_RETURN` eFuse first with the fuse tool to enter the field-return state;
+only then can the firmware in this repository be flashed.
+
+- Tool and documentation: <https://github.com/wxl0055/stadia-fuse-tool> (single-file Windows GUI, built-in
+  driver install, no Python required)
+- Controllers that are already fused (product name `FR Blank RT Family`) can skip this step.
+- The burn is irreversible, but the original signed firmware still boots normally; still, back up before
+  flashing.
+
+Order: **fuse first → then flash**.
 
 ### Takedown notice
 
