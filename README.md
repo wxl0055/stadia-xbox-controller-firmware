@@ -25,10 +25,10 @@ v2.0 曾开放下载。后来发现固件被流转到部分手柄商家，用于
 | 版本 | 主要功能 | 状态 |
 |---|---|---|
 | v1 终版 | Xbox 有线手柄；Windows 7/8/10/11；1000 Hz；双马达；蓝牙；无耳机音频 | 已发布，提供下载 |
-| v2.0 | Xbox 有线 + 3.5 mm 耳机音频；Windows 10/11 免驱；蓝牙 | 曾公开，因固件外流暂时下架 |
+| v2.0 | Xbox 有线 + 3.5 mm 耳机音频；Windows 10/11 免驱；蓝牙（仅 Windows） | 曾公开，因固件外流暂时下架 |
 | v2.1 | 独立构建起点；设备名适配，iOS / Android 首次识别 | 从未公开 |
 | v2.2 | 轮询更稳，行为一致 | 从未公开 |
-| **v2.3 正式版** | 有线 + 蓝牙 + 音频 + 双马达 + 1000 Hz + iOS / Android | **正式版，从未公开** |
+| **v2.3 正式版** | 有线 + 蓝牙 + 音频 + 双马达 + 1000 Hz + iOS / Android 完美兼容 | **正式版，从未公开** |
 
 ### 致谢
 
@@ -49,12 +49,12 @@ v1 不是上游代码的简单复制，主要区别：
 
 | 项目 | v2.0 | v2.3 |
 |---|---|---|
-| 定位 | 首个完整版：Xbox 有线 + 3.5 mm 音频 + 蓝牙 | 完整版的稳定与移动端完善版 |
+| 定位 | 首个完整版：Xbox 有线 + 3.5 mm 音频 + 蓝牙（仅 Windows） | 完整版的稳定与移动端完善版 |
 | 有线 | XInput + 耳机音频 | 同 v2.0 |
-| 蓝牙 | 支持 | 支持，iOS / Android 识别更完整 |
+| 蓝牙 | 仅 Windows 验证可用；iOS / Android 无法识别使用 | Windows / iOS / Android 完美兼容使用 |
 | 1000 Hz | 支持 | 更稳定 |
 | 运行稳定 | 常规 | 长期稳定优化 |
-| iOS / Android | 基础 | 设备名适配，原生识别 |
+| iOS / Android | 无法识别使用 | 完美兼容使用 |
 | 公开状态 | 曾公开，现暂时下架 | 从未公开 |
 
 ### v2.3 正式版
@@ -69,7 +69,7 @@ v1 不是上游代码的简单复制，主要区别：
 |---|---|
 | 有线 | Windows 10/11 直接认成 Xbox 手柄，XInput 游戏原生支持，免驱 |
 | 音频 | 同一根 USB 线，3.5 mm 耳机/耳麦直接可用，不用外接声卡 |
-| 蓝牙 | Windows、iPhone、iPad、Android 都能连，按键/摇杆/扳机/震动继续可用 |
+| 蓝牙 | Windows、iPhone、iPad、Android 完美兼容，按键/摇杆/扳机/震动继续可用 |
 | 1000 Hz | 1 ms 级轮询，动作、竞速、格斗都跟手 |
 | 双马达 | 有线和蓝牙都能左右独立震 |
 | iPhone / iPad | 系统“游戏控制器”原生接管，不是网页映射 |
@@ -133,10 +133,10 @@ v2.0 was previously available for download. It was later found that the firmware
 | Version | Highlights | Status |
 |---|---|---|
 | v1 final | Wired Xbox controller; Windows 7/8/10/11; 1000 Hz; dual rumble; Bluetooth; no headset audio | Released, available for download |
-| v2.0 | Wired Xbox + 3.5 mm headset audio; driver-free on Windows 10/11; Bluetooth | Previously public, temporarily taken down due to firmware leak |
+| v2.0 | Wired Xbox + 3.5 mm headset audio; driver-free on Windows 10/11; Bluetooth (Windows only) | Previously public, temporarily taken down due to firmware leak |
 | v2.1 | Start of independent builds; device-name adaptation, first iOS/Android recognition | Never public |
 | v2.2 | More stable polling, consistent behavior | Never public |
-| **v2.3 official** | Wired + Bluetooth + audio + dual rumble + 1000 Hz + iOS/Android | **Official release, never public** |
+| **v2.3 official** | Wired + Bluetooth + audio + dual rumble + 1000 Hz + perfect iOS/Android compatibility | **Official release, never public** |
 
 ### Acknowledgements
 
@@ -157,12 +157,12 @@ v1 is not a simple copy of the upstream code. Main differences:
 
 | Item | v2.0 | v2.3 |
 |---|---|---|
-| Positioning | First complete release: wired Xbox + 3.5 mm audio + Bluetooth | Stability and mobile-completion release |
+| Positioning | First complete release: wired Xbox + 3.5 mm audio + Bluetooth (Windows only) | Stability and mobile-completion release |
 | Wired | XInput + headset audio | Same as v2.0 |
-| Bluetooth | Supported | Supported, more complete iOS/Android recognition |
+| Bluetooth | Windows only; iOS/Android cannot recognize or use it | Perfect compatibility across Windows / iOS / Android |
 | 1000 Hz | Supported | More stable |
 | Runtime stability | Standard | Long-session stability optimization |
-| iOS / Android | Basic | Device-name adaptation, native recognition |
+| iOS / Android | Not recognized or usable | Perfect compatibility |
 | Public status | Previously public, currently taken down | Never public |
 
 ### v2.3 official release
@@ -177,7 +177,7 @@ This is not a trick that only renames the device to fool a driver, nor a half-so
 |---|---|
 | Wired | Windows 10/11 recognizes it as an Xbox controller; native XInput support; driver-free |
 | Audio | 3.5 mm headset/headphone works over the same USB cable; no external sound card |
-| Bluetooth | Works with Windows, iPhone, iPad and Android; buttons/sticks/triggers/rumble remain available |
+| Bluetooth | Perfect compatibility with Windows, iPhone, iPad and Android; buttons/sticks/triggers/rumble remain available |
 | 1000 Hz | 1 ms-level polling; responsive in action, racing and fighting games |
 | Dual rumble | Independent left/right rumble over both USB and Bluetooth |
 | iPhone / iPad | Native system game-controller takeover, not a web mapping |
