@@ -17,23 +17,24 @@
 | `firmware/v2.3-final.bin` | `50f9bbc3decbc805a8912b709b20ef839e2ec90b769bdc4c2ec40b1aa01e421e` |
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
 
-### 刷机工具
+### 配套工具
 
-Windows GUI 刷机工具（UI 原型，不含固件）：<https://github.com/wxl0055/stadia-xbox-flasher>
+| 工具 | 用途 | 链接 |
+|---|---|---|
+| **熔断工具**<br>Stadia Fuse Tool | 写 `FIELD_RETURN` eFuse，把未熔断的 `SP` 手柄变为 `FR`；仅未熔断手柄需要 | <https://github.com/wxl0055/stadia-fuse-tool> |
+| **刷机工具**<br>Stadia Xbox Flasher | 设备状态、固件选择、签名清单校验、刷入流程；不含固件 | <https://github.com/wxl0055/stadia-xbox-flasher> |
 
-- 功能：设备状态、固件选择、签名清单校验、刷入/熔断门禁
-- 当前发布版真实 USB/SDP 后端未接入，只用于界面和校验流程；实际刷机按下方流程执行。
+- **熔断工具**：Windows 单文件 GUI，内置驱动安装，无需 Python。熔断不可逆；已显示 `FR Blank RT Family` 的手柄不需要再熔断。
+- **刷机工具**：Windows GUI；当前发布版为 UI 原型，真实 USB/SDP 后端尚未接入，主要用于设备状态、固件校验和流程展示。
 
-### 刷机前：先熔断签名校验
+### 使用顺序
 
-未熔断的手柄（SDP 产品名 `SP Blank RT Family`）会拒绝未签名固件，刷机会失败。需要先用熔断工具把
-`FIELD_RETURN` eFuse 永久置位、进入 field return 状态，才能刷入本仓库的固件。
+1. 看 SDP 产品名：`SP Blank RT Family` = 未熔断；`FR Blank RT Family` = 已熔断。
+2. 未熔断：先用 **熔断工具**，确认变为 `FR`。
+3. 已熔断：用 **刷机工具** 校验 v2.3 固件；实际写入按工具仓库说明执行。
+4. 刷完确认设备枚举为 `045E:02B2`。
 
-- 工具与说明：<https://github.com/wxl0055/stadia-fuse-tool>（Windows 单文件 GUI，内置驱动安装，无需 Python）
-- 已熔断的手柄（产品名 `FR Blank RT Family`）可跳过这一步。
-- 熔断不可逆，但原厂签名固件仍可正常启动；刷机流程本身仍建议先备份。
-
-顺序：**先熔断 → 再刷机**。
+**顺序：先熔断 → 再刷机。**
 
 ### 下架说明
 
@@ -146,26 +147,24 @@ This repository provides the **v2.3 official release** and the **v1 final** firm
 | `firmware/v2.3-final.bin` | `50f9bbc3decbc805a8912b709b20ef839e2ec90b769bdc4c2ec40b1aa01e421e` |
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
 
-### Flasher tool
+### Companion tools
 
-Windows GUI host tool (UI prototype, no firmware bundled): <https://github.com/wxl0055/stadia-xbox-flasher>
+| Tool | Purpose | Link |
+|---|---|---|
+| **Fuse tool**<br>Stadia Fuse Tool | Writes the `FIELD_RETURN` eFuse, turning an unfused `SP` controller into `FR`; only unfused controllers need it | <https://github.com/wxl0055/stadia-fuse-tool> |
+| **Flasher**<br>Stadia Xbox Flasher | Device status, firmware selection, signed-manifest verification, flashing workflow; no firmware bundled | <https://github.com/wxl0055/stadia-xbox-flasher> |
 
-- Features: device status, firmware selection, signed-manifest verification, flash/fuse gating.
-- The current release does not include the real USB/SDP backend; it is for the UI and verification flow only. Actual flashing follows the fuse/flash steps below.
+- **Fuse tool**: single-file Windows GUI with built-in driver install; no Python required. The burn is irreversible; controllers already showing `FR Blank RT Family` do not need it.
+- **Flasher**: Windows GUI; the current release is a UI prototype without the real USB/SDP backend, used for device status, firmware verification and workflow display.
 
-### Before flashing: burn the signature fuse first
+### Order
 
-A controller that has not been fused (SDP product name `SP Blank RT Family`) rejects unsigned firmware, so
-flashing fails. Burn the `FIELD_RETURN` eFuse first with the fuse tool to enter the field-return state;
-only then can the firmware in this repository be flashed.
+1. Check the SDP product name: `SP Blank RT Family` = unfused; `FR Blank RT Family` = fused.
+2. If unfused, use the **Fuse tool** first and confirm it becomes `FR`.
+3. If already fused, use the **Flasher** to verify the v2.3 firmware; perform the actual write according to the tool repository's instructions.
+4. After flashing, confirm the device enumerates as `045E:02B2`.
 
-- Tool and documentation: <https://github.com/wxl0055/stadia-fuse-tool> (single-file Windows GUI, built-in
-  driver install, no Python required)
-- Controllers that are already fused (product name `FR Blank RT Family`) can skip this step.
-- The burn is irreversible, but the original signed firmware still boots normally; still, back up before
-  flashing.
-
-Order: **fuse first → then flash**.
+**Order: fuse first → then flash.**
 
 ### Takedown notice
 
