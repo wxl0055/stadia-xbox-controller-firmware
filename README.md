@@ -17,6 +17,13 @@
 | `firmware/v2.3-final.bin` | `50f9bbc3decbc805a8912b709b20ef839e2ec90b769bdc4c2ec40b1aa01e421e` |
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
 
+### 刷机工具
+
+Windows GUI 刷机工具（UI 原型，不含固件）：<https://github.com/wxl0055/stadia-xbox-flasher>
+
+- 功能：设备状态、固件选择、签名清单校验、刷入/熔断门禁
+- 当前发布版真实 USB/SDP 后端未接入，只用于界面和校验流程；实际刷机按下方流程执行。
+
 ### 刷机前：先熔断签名校验
 
 未熔断的手柄（SDP 产品名 `SP Blank RT Family`）会拒绝未签名固件，刷机会失败。需要先用熔断工具把
@@ -138,6 +145,13 @@ This repository provides the **v2.3 official release** and the **v1 final** firm
 |---|---|
 | `firmware/v2.3-final.bin` | `50f9bbc3decbc805a8912b709b20ef839e2ec90b769bdc4c2ec40b1aa01e421e` |
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
+
+### Flasher tool
+
+Windows GUI host tool (UI prototype, no firmware bundled): <https://github.com/wxl0055/stadia-xbox-flasher>
+
+- Features: device status, firmware selection, signed-manifest verification, flash/fuse gating.
+- The current release does not include the real USB/SDP backend; it is for the UI and verification flow only. Actual flashing follows the fuse/flash steps below.
 
 ### Before flashing: burn the signature fuse first
 
