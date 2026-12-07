@@ -6,14 +6,15 @@
 
 ## 中文
 
-### 下载（v1）
+### 下载（v2.3 / v1）
 
-本仓库目前只提供 **v1** 固件下载。
+本仓库提供 **v2.3 正式版** 和 **v1 终版**。
 
-刷机工具（Windows GUI 原型，不带固件）：<https://github.com/wxl0055/stadia-xbox-flasher>
+> **v2.3 固件严禁商用、转售或用于商业改装，仅限个人研究学习。**
 
 | 文件 | SHA-256 |
 |---|---|
+| `firmware/v2.3-final.bin` | `50f9bbc3decbc805a8912b709b20ef839e2ec90b769bdc4c2ec40b1aa01e421e` |
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
 
 ### 刷机前：先熔断签名校验
@@ -31,7 +32,7 @@
 
 v2.0 曾开放下载。后来发现固件被流转到部分手柄商家，用于非授权商业用途；为避免继续扩散，**v2.0 暂时下架**。
 
-**v2.1、v2.2、v2.3 在此之前从未公开**；v2.3 是正式版，目前同样不提供下载。
+**v2.1、v2.2 从未公开**；**v2.3 现已发布，但仅限个人非商业使用**。
 
 ### 版本一览
 
@@ -41,7 +42,7 @@ v2.0 曾开放下载。后来发现固件被流转到部分手柄商家，用于
 | v2.0 | Xbox 有线 + 3.5 mm 耳机音频；Windows 10/11 免驱；蓝牙（仅 Windows）；1000 Hz 有噪声，蓝牙下可能重启 | 曾公开，因固件外流暂时下架 |
 | v2.1 | 独立构建起点；设备名适配，iOS / Android 首次识别 | 从未公开 |
 | v2.2 | 轮询更稳，行为一致 | 从未公开 |
-| **v2.3 正式版** | 有线 + 蓝牙 + 音频 + 双马达 + 1000 Hz + iOS / Android 完美兼容 | **正式版，从未公开** |
+| **v2.3 正式版** | 有线 + 蓝牙 + 音频 + 双马达 + 1000 Hz + iOS / Android 完美兼容 | **正式版，已发布（严禁商用）** |
 
 ### 致谢
 
@@ -68,7 +69,7 @@ v1 不是上游代码的简单复制，主要区别：
 | 1000 Hz | 有噪声 | 彻底修复，稳定 1000 Hz |
 | 运行稳定 | 蓝牙下存在重启问题 | 彻底修复，长期稳定 |
 | iOS / Android | 无法识别使用 | 完美兼容使用 |
-| 公开状态 | 曾公开，现暂时下架 | 从未公开 |
+| 公开状态 | 曾公开，现暂时下架 | 已发布，仅限个人非商业使用 |
 
 ### v2.3 正式版
 
@@ -115,11 +116,11 @@ v1 不是上游代码的简单复制，主要区别：
 - **移动端不震**：iOS / Android 对第三方蓝牙手柄的震动策略不同，系统不派发时手柄不会震。这是宿主系统的限制，不是手柄输出错误。
 - **插线 + 蓝牙同时连，看到两个手柄**：系统把两条链路各认成一个设备，这是双模设备的正常枚举行为；想只看到一个，拔掉其中一条即可。
 
-本仓库只提供 v1 固件；Windows 刷机工具不在本仓库内。
+本仓库提供 v2.3 与 v1 固件；Windows 刷机工具不在本仓库内。
 
 刷机有风险：请先确认设备型号、备份原固件，并自行承担后果。仅限个人研究学习，严禁商用、转售或用于商业改装。
 
-许可证见 [LICENSE](LICENSE)。
+v1 仍按 [LICENSE](LICENSE) 的 MIT 许可；v2.3 按 [LICENSE-v2.3](LICENSE-v2.3) 的非商业许可，严禁商用。
 
 ---
 
@@ -127,14 +128,15 @@ v1 不是上游代码的简单复制，主要区别：
 
 ## English
 
-### Download (v1)
+### Download (v2.3 / v1)
 
-This repository currently provides **only the v1** firmware download.
+This repository provides the **v2.3 official release** and the **v1 final** firmware.
 
-Flasher tool (Windows GUI prototype, no firmware bundled): <https://github.com/wxl0055/stadia-xbox-flasher>
+> **v2.3 is strictly non-commercial: commercial use, resale or commercial modification is prohibited. Personal research and study only.**
 
 | File | SHA-256 |
 |---|---|
+| `firmware/v2.3-final.bin` | `50f9bbc3decbc805a8912b709b20ef839e2ec90b769bdc4c2ec40b1aa01e421e` |
 | `firmware/v1-final.bin` | `1a8f43c18e1352c909d15aae0d9745cb36ce1b32bdf9376d86ee9ae9871e01b0` |
 
 ### Before flashing: burn the signature fuse first
@@ -155,7 +157,7 @@ Order: **fuse first → then flash**.
 
 v2.0 was previously available for download. It was later found that the firmware had been circulated to some controller vendors and used for unauthorized commercial purposes. To prevent further spread, **v2.0 has been temporarily taken down**.
 
-**v2.1, v2.2 and v2.3 were never publicly released.** v2.3 is the official release, but it is also not available for download at this time.
+**v2.1 and v2.2 were never publicly released.** **v2.3 is now released for personal, non-commercial use only.**
 
 ### Version overview
 
@@ -165,7 +167,7 @@ v2.0 was previously available for download. It was later found that the firmware
 | v2.0 | Wired Xbox + 3.5 mm headset audio; driver-free on Windows 10/11; Bluetooth (Windows only); noisy 1000 Hz, may reboot over Bluetooth | Previously public, temporarily taken down due to firmware leak |
 | v2.1 | Start of independent builds; device-name adaptation, first iOS/Android recognition | Never public |
 | v2.2 | More stable polling, consistent behavior | Never public |
-| **v2.3 official** | Wired + Bluetooth + audio + dual rumble + 1000 Hz + perfect iOS/Android compatibility | **Official release, never public** |
+| **v2.3 official** | Wired + Bluetooth + audio + dual rumble + 1000 Hz + perfect iOS/Android compatibility | **Official release, available (non-commercial only)** |
 
 ### Acknowledgements
 
@@ -192,7 +194,7 @@ v1 is not a simple copy of the upstream code. Main differences:
 | 1000 Hz | Noisy | Fully fixed, stable 1000 Hz |
 | Runtime stability | Reboot issue over Bluetooth | Fully fixed, stable over long sessions |
 | iOS / Android | Not recognized or usable | Perfect compatibility |
-| Public status | Previously public, currently taken down | Never public |
+| Public status | Previously public, currently taken down | Released, personal non-commercial use only |
 
 ### v2.3 official release
 
@@ -239,8 +241,8 @@ This is not a trick that only renames the device to fool a driver, nor a half-so
 - **No rumble on mobile**: iOS/Android have different policies for third-party Bluetooth controller rumble. If the system does not dispatch it, the controller will not rumble. This is a host-system limitation, not a firmware output error.
 - **Two controllers when USB and Bluetooth are connected at the same time**: the system enumerates each link as a separate device. This is normal dual-mode enumeration; unplug one link to see only one.
 
-This repository provides only the v1 firmware; the Windows flashing tool is not included.
+This repository provides the v2.3 and v1 firmware; the Windows flashing tool is not included.
 
 Flashing carries risk: confirm the device model, back up the original firmware, and proceed at your own risk. For personal research and study only; commercial use, resale, or commercial modification is strictly prohibited.
 
-See [LICENSE](LICENSE).
+v1 remains under the MIT license in [LICENSE](LICENSE); v2.3 is under the non-commercial [LICENSE-v2.3](LICENSE-v2.3). Commercial use of v2.3 is prohibited.
