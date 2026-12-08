@@ -119,6 +119,28 @@ v1 不是上游代码的简单复制，主要区别：
 - **不是只服务一种设备**：Windows、iPhone、iPad、Android 全都能打。
 - **Windows 刷机**：不用 Linux、不用命令行，Windows 下就能刷。
 
+#### 死区数据（v2.3 仍沿用原厂）
+
+v2.3 **没有修改**原厂摇杆死区，stock 与 v2.3-final 的 KVS 默认值相同：
+
+| 项目 | 数值 | 换算 |
+|---|---:|---:|
+| `JoyMidDzMilli` | 12500 | **12.5%**（内死区）|
+| `JoyEndDzMilli` | 5000 | **5.0%**（外死区）|
+
+作为对比，微软 XInput 公开的**应用层默认值**是左摇杆 7849（约 **24%**）、右摇杆 8689（约 **26.5%**）、扳机 30/255（约 **11.8%**）。这些是给游戏过滤输入用的默认值，**不是 Xbox 手柄硬件死区**，游戏可以不用或自己设。
+
+社区常说的 Xbox 硬件死区约 **3.4%**，属于实测/社区数据；微软没有公开统一的硬件死区数值。
+
+结论：
+
+- v2.3 死区偏大不是 v2.3 改出来的，而是继承了原厂 **12.5% + 5.0%**。
+- 游戏自身死区较大（20%～25%）时会盖住它；低死区游戏、细瞄、慢推时才会明显。
+- 3.4% 可能来自固件 KVS，也可能来自 Windows/驱动层；如果是固件层，它更跟手，但对回中差、磨损的手柄更容易暴露漂移，不建议无条件设为默认。
+- 更稳妥的测试档位是 **7%～8%**，3.4% 作为实验档；至少多台手柄、用原始 HID 测试，不要用带游戏死区的游戏判断。
+
+参考：[Microsoft XInput dead zone](https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput#dead-zone)。
+
 #### 两个常见误解
 
 - **移动端不震**：iOS / Android 对第三方蓝牙手柄的震动策略不同，系统不派发时手柄不会震。这是宿主系统的限制，不是手柄输出错误。
@@ -248,6 +270,28 @@ This is not a trick that only renames the device to fool a driver, nor a half-so
 - **Not just "it works"**: 1000 Hz, dual rumble, native game-controller support — everything that matters.
 - **Not for one device only**: Windows, iPhone, iPad and Android are all covered.
 - **Windows flashing**: no Linux, no command line; flash on Windows.
+
+#### Dead zone (v2.3 keeps the stock values)
+
+v2.3 does **not** modify the stock stick dead zone. The KVS defaults are identical in stock and v2.3-final:
+
+| Item | Value | Meaning |
+|---|---:|---:|
+| `JoyMidDzMilli` | 12500 | **12.5%** inner dead zone |
+| `JoyEndDzMilli` | 5000 | **5.0%** outer dead zone |
+
+For reference, Microsoft XInput's **application-level defaults** are left 7849 (~**24%**), right 8689 (~**26.5%**), trigger 30/255 (~**11.8%**). These are filtering defaults for applications, **not Xbox hardware dead zones**; games may ignore or override them.
+
+The community figure of ~**3.4%** for Xbox hardware is measured/anecdotal; Microsoft does not publish a single hardware dead-zone value.
+
+Conclusion:
+
+- v2.3's large dead zone is inherited from stock **12.5% + 5.0%**, not introduced by v2.3.
+- A game dead zone of 20–25% masks it; it shows up in low-dead-zone games, fine aim and slow stick pushes.
+- 3.4% may come from firmware KVS or from a Windows/driver layer; at firmware level it feels more responsive but exposes drift on worn or off-center sticks, so it should not be an unconditional default.
+- A safer test range is **7–8%**, with 3.4% as an experimental build; test multiple controllers with raw HID input, not a game with its own dead zone.
+
+Reference: [Microsoft XInput dead zone](https://learn.microsoft.com/en-us/windows/win32/xinput/getting-started-with-xinput#dead-zone).
 
 #### Two common misunderstandings
 
