@@ -25,13 +25,13 @@
 | **刷机工具**<br>Stadia Xbox Flasher | 设备状态、固件选择、签名清单校验、刷入流程；不含固件 | <https://github.com/wxl0055/stadia-xbox-flasher> |
 
 - **熔断工具**：Windows 单文件 GUI，内置驱动安装，无需 Python。熔断不可逆；已显示 `FR Blank RT Family` 的手柄不需要再熔断。
-- **刷机工具**：Windows GUI；当前发布版为 UI 原型，真实 USB/SDP 后端尚未接入，主要用于设备状态、固件校验和流程展示。
+- **刷机工具**：Windows 便携 GUI（无需 Python）；校验 v2.3 SHA、要求 FR 状态、自动刷入并等待 `045E:02B2`；不含固件；首次需安装 WinUSB 驱动。
 
 ### 使用顺序
 
 1. 看 SDP 产品名：`SP Blank RT Family` = 未熔断；`FR Blank RT Family` = 已熔断。
 2. 未熔断：先用 **熔断工具**，确认变为 `FR`。
-3. 已熔断：用 **刷机工具** 校验 v2.3 固件；实际写入按工具仓库说明执行。
+3. 已熔断：用 **刷机工具** 选择并刷入 v2.3 固件；工具会校验 SHA 和 FR 状态。
 4. 刷完确认设备枚举为 `045E:02B2`。
 
 **顺序：先熔断 → 再刷机。**
@@ -177,13 +177,13 @@ This repository provides the **v2.3 official release** and the **v1 final** firm
 | **Flasher**<br>Stadia Xbox Flasher | Device status, firmware selection, signed-manifest verification, flashing workflow; no firmware bundled | <https://github.com/wxl0055/stadia-xbox-flasher> |
 
 - **Fuse tool**: single-file Windows GUI with built-in driver install; no Python required. The burn is irreversible; controllers already showing `FR Blank RT Family` do not need it.
-- **Flasher**: Windows GUI; the current release is a UI prototype without the real USB/SDP backend, used for device status, firmware verification and workflow display.
+- **Flasher**: portable Windows GUI (no Python required); checks the v2.3 SHA and FR state, flashes automatically and waits for `045E:02B2`; no firmware bundled; one-time WinUSB driver required.
 
 ### Order
 
 1. Check the SDP product name: `SP Blank RT Family` = unfused; `FR Blank RT Family` = fused.
 2. If unfused, use the **Fuse tool** first and confirm it becomes `FR`.
-3. If already fused, use the **Flasher** to verify the v2.3 firmware; perform the actual write according to the tool repository's instructions.
+3. If already fused, use the **Flasher** to select and flash v2.3; it verifies the SHA and FR state.
 4. After flashing, confirm the device enumerates as `045E:02B2`.
 
 **Order: fuse first → then flash.**
